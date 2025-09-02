@@ -1,0 +1,165 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    padding: 10px;
+    background-color: rgb(229, 229, 229);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+.header {
+    padding: 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 40px;
+}
+
+/*Nav*/
+.nav {
+    background-color: rgb(15, 32, 54);
+    overflow: hidden;
+}
+
+.nav a {
+    color: white;
+    display: block;
+    float: left;
+    text-align: center;
+    padding: 10px 15px;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    background-color: rgb(250, 240, 230);
+    color: #6E3482;
+}
+
+/* Main */
+.main::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Left sidebar */
+.left {
+    width: 75%;
+    float: left;
+}
+
+.sipka {
+    overflow: hidden;
+    float: right;
+    fill: purple;
+    stroke: black;
+}
+
+a svg#sipecka polyline {
+    transition: fill 0.3s ease;
+}
+
+a:hover svg#sipecka polyline {
+    stroke: black;
+    fill: aqua;
+}
+
+/* Right sidebar */
+.right {
+    width: 25%;
+    float: left;
+    padding-left: 20px;
+}
+
+/* Kontakty */
+.social-links {
+    margin-top: 20px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+.social-link:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    object-fit: contain;
+}
+
+/* Cards */
+.card {
+    background-color: white;
+    width: 100%;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+/* Footer */
+.footer {
+    background-color: lightgray;
+    text-align: center;
+    margin-top: 20px;
+    padding: 1px;
+}
+
+/* Responsive exceptions */
+@media screen and (max-width: 800px) {
+
+    .left,
+    .right {
+        width: 100%;
+        padding: 0;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .nav a {
+        float: none;
+        width: 100%;
+    }
+}
+
+/* SVG responsivity */
+.svg-gallery {
+    display: grid;
+    gap: 10px; /* Mezera mezi obrázky */
+  }
+  
+  /* 1) Rozlišení nad 1400px: 1 řádek a 4 sloupce */
+  @media (min-width: 1401px) {
+    .svg-gallery {
+      grid-template-columns: repeat(4, 1fr); /* 4 sloupce */
+    }
+  }
+  
+  /* 2) Rozlišení mezi 800px a 1400px: 2 řádky a 2 sloupce */
+  @media (min-width: 800px) and (max-width: 1400px) {
+    .svg-gallery {
+      grid-template-columns: repeat(2, 1fr); /* 2 sloupce */
+    }
+  }
+  
+  /* 3) Rozlišení menší než 800px: 1 sloupec a 4 řádky */
+  @media (max-width: 799px) {
+    .svg-gallery {
+      grid-template-columns: 1fr; /* 1 sloupec */
+    }
+  }
